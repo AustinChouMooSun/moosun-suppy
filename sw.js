@@ -1,5 +1,5 @@
 const cachePrefix = 'moosun-suppy-';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const scope = self.registration.scope;
 const home = new URL('index.html', scope).href;
 const assets = [

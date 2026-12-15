@@ -1,5 +1,5 @@
 // Set to the deployed Google Apps Script web app's HTTPS /exec URL.
-const orderEndpoint = '';
+const orderEndpoint = 'https://script.google.com/macros/s/AKfycbzlIAgL2QZRwjA6ueTjqdu9WXV18Wyima4Go-rkkSWjeQ_uhXXrjYSv-jnD-xEzmr_T/exec';
 const orderDialog = document.getElementById('orderDialog');
 const orderForm = document.getElementById('orderForm');
 const orderClose = document.getElementById('orderClose');

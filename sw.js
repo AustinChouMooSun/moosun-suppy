@@ -1,10 +1,11 @@
 const cachePrefix = 'moosun-suppy-';
-const cacheName = cachePrefix + 'v2';
+const cacheName = cachePrefix + 'v3';
 const scope = self.registration.scope;
 const home = new URL('index.html', scope).href;
 const assets = [
   'index.html',
   'app.js',
+  'orders.js',
   'manifest.webmanifest',
   'hero-motion/index.html',
   'hero-motion/gsap.min.js',

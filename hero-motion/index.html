@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>風中的文具</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #dce3d3; }
+[data-composition-id] { width: 100%; height: 100%; }
+canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div data-composition-id="stationery-canopy" data-width="840" data-height="680" data-start="0" data-duration="12">
+<canvas id="canopy" role="img" aria-label="鉛筆、書籤和筆記本在枝頭化成飄動的葉子"></canvas>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const canvas = document.querySelector('#canopy');
+const ctx = canvas.getContext('2d');
+const size = { width: canvas.clientWidth, height: canvas.clientHeight };
+const items = [
+  [130, 265, -42, 0, '#8d9a62', 'pencil'],
+  [230, 161, 24, 3, '#b57849', 'bookmark'],
+  [305, 337, -23, 5, '#87965e', 'book'],
+  [420, 220, 34, 1, '#ac8750', 'ruler'],
+  [511, 377, -19, 4, '#7a8958', 'pencil'],
+  [621, 177, 33, 6, '#be8758', 'book'],
+  [715, 326, -30, 2, '#858f57', 'bookmark'],
+  [771, 238, 21, 7, '#b49a5b', 'ruler']
+];
+
+function line(points, color, width) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  ctx.bezierCurveTo(...points.slice(1).flat());
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+}
+
+function leaf(color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-45, 30, -32, 82, 0, 116);
+  ctx.bezierCurveTo(34, 80, 40, 35, 0, 0);
+  ctx.fill();
+  line([[0, 2], [4, 28], [-4, 71], [0, 105]], '#e8e4b1', 1.4);
+  for (const y of [30, 48, 66, 82]) {
+    line([[0, y + 12], [-8, y + 3], [-12, y], [-18, y - 7]], '#dedcaf', 1);
+    line([[0, y + 12], [7, y + 5], [12, y], [16, y - 5]], '#dedcaf', 1);
+  }
+}
+
+function stationery(type, color) {
+  ctx.fillStyle = color;
+  if (type === 'pencil') {
+    ctx.fillRect(-9, 8, 18, 86);
+    ctx.fillStyle = '#ecd1a4';
+    ctx.beginPath();
+    ctx.moveTo(-9, 94); ctx.lineTo(9, 94); ctx.lineTo(0, 118); ctx.fill();
+    ctx.fillStyle = '#4b493b';
+    ctx.fillRect(-2, 110, 4, 6);
+    ctx.fillStyle = '#efe0bd';
+    ctx.fillRect(-5, 12, 3, 78);
+  } else if (type === 'book') {
+    ctx.beginPath();
+    ctx.roundRect(-26, 14, 52, 75, 5);
+    ctx.fill();
+    ctx.fillStyle = '#f5e9c9';
+    ctx.fillRect(-19, 82, 42, 5);
+    ctx.fillRect(-12, 30, 23, 12);
+    ctx.fillStyle = '#524a36';
+    ctx.fillRect(-21, 17, 3, 65);
+  } else if (type === 'ruler') {
+    ctx.fillRect(-13, 10, 26, 100);
+    ctx.fillStyle = '#584833';
+    for (let i = 0; i < 12; i++) ctx.fillRect(-11, 17 + i * 7, i % 3 === 0 ? 10 : 5, 1.5);
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(-15, 12); ctx.lineTo(15, 12); ctx.lineTo(15, 104);
+    ctx.lineTo(0, 92); ctx.lineTo(-15, 104); ctx.closePath(); ctx.fill();
+    line([[0, 18], [4, 35], [-4, 57], [0, 80]], '#f4deb6', 2);
+  }
+}
+
+function draw(time) {
+  const { width: w, height: h } = size;
+  const density = Math.min(devicePixelRatio, 2);
+  if (canvas.width !== Math.round(w * density) || canvas.height !== Math.round(h * density)) {
+    canvas.width = Math.round(w * density);
+    canvas.height = Math.round(h * density);
+  }
+  const scale = Math.min(w / 840, h / 680);
+  ctx.setTransform(density, 0, 0, density, 0, 0);
+  const light = ctx.createRadialGradient(w * .73, h * .62, 0, w * .55, h * .53, Math.max(w, h) * .85);
+  light.addColorStop(0, '#fff2cd');
+  light.addColorStop(.62, '#dbe2c9');
+  light.addColorStop(1, '#8eab97');
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, w, h);
+  ctx.translate((w - 840 * scale) / 2, (h - 680 * scale) * .36);
+  ctx.scale(scale, scale);
+
+  for (let i = 0; i < 62; i++) {
+    const x = (i * 137.51) % 855;
+    const y = (i * 97.37) % 690;
+    ctx.fillStyle = i % 2 ? '#fff9dc38' : '#597c6712';
+    ctx.beginPath();
+    ctx.ellipse(x + Math.sin(time * Math.PI / 6 + i) * 8, y, 3 + i % 17, 3 + i % 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const branch = [[922, 21], [654, 226], [313, 80], [-72, 204]];
+  line(branch, '#544c38', 24);
+  line([[922, 15], [654, 220], [313, 74], [-72, 198]], '#79674a', 6);
+  for (const [x, y, angle, offset, color, type] of items) {
+    const root = 153 - (x - 300) * .045;
+    line([[x + 38, root], [x + 18, root + 6], [x - 6, y - 30], [x, y]], '#70674b', 3);
+    const wave = time * Math.PI / 6 + offset;
+    const morph = (1 - Math.cos(wave)) / 2;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((angle + Math.sin(wave * 2 + x) * 11) * Math.PI / 180);
+    ctx.scale(1 - .17 * Math.sin(wave * 2), 1);
+    ctx.shadowColor = '#4b493638';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 8;
+    ctx.globalAlpha = 1 - morph;
+    stationery(type, color);
+    ctx.globalAlpha = morph;
+    leaf(color);
+    ctx.restore();
+  }
+}
+
+const state = { time: 0 };
+const timeline = gsap.timeline({ paused: true });
+timeline.to(state, { time: 12, duration: 12, ease: 'none', onUpdate: () => draw(state.time) });
+window.__timelines = { 'stationery-canopy': timeline };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const synchronize = () => {
+  draw(state.time);
+  if (window.parent !== window && !reducedMotion.matches) timeline.repeat(-1).play();
+  else timeline.pause();
+};
+new ResizeObserver(([entry]) => {
+  size.width = entry.contentRect.width;
+  size.height = entry.contentRect.height;
+  draw(state.time);
+}).observe(canvas);
+reducedMotion.addEventListener('change', synchronize);
+synchronize();
+</script>
+</body>
+</html>

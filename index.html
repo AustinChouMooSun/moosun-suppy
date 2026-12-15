@@ -4,6 +4,10 @@
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="index,follow" name="robots"/>
 <title>MooSun Supp:y 文具盛典｜把自然寫進日常</title>
+<meta name="theme-color" content="#657461"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="./assets/app/apple-touch-icon.png"/>
+<script src="./app.js" defer></script>
 <meta content="MooSun Supp:y 文具盛典，靈感來自自然的生活文具選物。探索原木書寫工具、紙品手帳、柔和色彩筆具和北歐風桌面收納。此網站為虛構品牌設計展示。" name="description"/>
 <meta content="#f6f5f0" name="theme-color"/><meta content="MooSun Supp:y 文具盛典" property="og:title"/><meta content="把自然寫進日常。探索質樸、細膩、剛剛好的文具生活。" property="og:description"/><meta content="website" property="og:type"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&amp;family=Noto+Serif+TC:wght@300;400;500;600&amp;family=Cormorant+Garamond:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -26,6 +30,28 @@
   margin-top: 16px;
   font-size: 13px;
   letter-spacing: .08em;
+}
+
+.install-app {
+  border: 1px solid #899684;
+  background: transparent;
+  color: inherit;
+  padding: 7px 15px;
+}
+.install-app:focus-visible {
+  outline: 2px solid #f4f2e9;
+  outline-offset: 4px;
+}
+.install-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 28px;
+}
+.install-dialog h2 { margin: 0; }
+.install-dialog ul { padding-inline-start: 1.5em; }
+.install-dialog .outline-btn { margin-top: 8px; background: transparent; }
+.install-dialog .outline-btn:hover { background: #647660; }
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .install-app { display: none; }
 }
 </style>
 <style>.product-image img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .35s}.product-image:hover img{transform:scale(1.045)}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}.hero-art:before{display:none}.dialog-image img{width:100%;height:100%;max-height:520px;object-fit:cover}@media(max-width:700px){.hero-art img{min-height:340px;object-fit:cover}}
@@ -78,7 +104,16 @@
 <section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Get in touch</div><h2 class="serif">歡迎來到我們的書寫日常</h2><p>合作提案、商品諮詢或對文具的想像，都可以與我們分享。</p><p><strong>hello@moosun-suppy.example</strong> （示範信箱，無法寄送）</p>
 <a class="outline-btn" href="https://calendar.app.google/p4bg3hkeH2ynzdcP8">預約時段</a>
 </div></section>
-</main><footer class="footer"><div class="wrap"><div class="footer-inner"><div><a class="brand" href="#home">MooSun Supp:y<small>文 具 盛 典</small></a><p>把自然寫進日常。讓每一件小小文具，安靜陪伴你的生活與靈感。</p></div><nav aria-label="頁尾導覽" class="footer-nav"><a href="#products">商品系列</a><a href="#about">品牌故事</a><a href="#journal">最新消息</a><a href="#stores">經銷通路</a><a href="#contact">聯絡我們</a></nav></div><div class="footer-bottom"><span>© 2026 MooSun Supp:y. Concept site for demonstration.</span><span class="demo-alert">本網站為虛構品牌展示，所有商品、通路與活動均非真實販售資訊。</span></div></div></footer>
+</main><footer class="footer"><div class="wrap"><div class="footer-inner"><div><a class="brand" href="#home">MooSun Supp:y<small>文 具 盛 典</small></a><p>把自然寫進日常。讓每一件小小文具，安靜陪伴你的生活與靈感。</p><button type="button" class="install-app" id="installApp">安裝 App</button></div><nav aria-label="頁尾導覽" class="footer-nav"><a href="#products">商品系列</a><a href="#about">品牌故事</a><a href="#journal">最新消息</a><a href="#stores">經銷通路</a><a href="#contact">聯絡我們</a></nav></div><div class="footer-bottom"><span>© 2026 MooSun Supp:y. Concept site for demonstration.</span><span class="demo-alert">本網站為虛構品牌展示，所有商品、通路與活動均非真實販售資訊。</span></div></div></footer>
+<dialog class="dialog install-dialog" id="installDialog" aria-labelledby="installTitle">
+  <h2 class="serif" id="installTitle">安裝 MooSun Supp:y</h2>
+  <ul>
+    <li><strong>iPhone 或 iPad</strong>：用 Safari 開啟網站，點「分享」→「加入主畫面」。若看到「以網頁 App 開啟」，請開啟該選項。</li>
+    <li><strong>Android</strong>：用 Chrome 開啟網站，在選單選擇「安裝應用程式」或「加到主畫面」。</li>
+    <li><strong>電腦</strong>：用 Chrome 或 Edge 開啟網站，點網址列上的安裝圖示，或在瀏覽器選單尋找安裝選項。</li>
+  </ul>
+  <form method="dialog"><button type="submit" class="outline-btn" autofocus>關閉</button></form>
+</dialog>
 <dialog aria-labelledby="dialogTitle" class="dialog" id="productDialog"><button aria-label="關閉詳細資訊" class="dialog-close" onclick="document.getElementById('productDialog').close()">×</button><div class="dialog-inner"><div class="dialog-image" id="dialogImage"></div><div class="dialog-info"><div class="tag">MOOSUN SUPP:Y / COLLECTION</div><h3 id="dialogTitle"></h3><p id="dialogDesc"></p><div class="price" id="dialogPrice"></div><p class="colortext"><b>可選色系</b><br/><span id="dialogColors"></span></p><p class="disclaimer">本商品為概念展示，無實際販售或庫存。</p></div></div></dialog>
 <script>
 const filterButtons=document.querySelectorAll('[data-filter]');filterButtons.forEach(btn=>btn.addEventListener('click',()=>{filterButtons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');let filter=btn.dataset.filter;document.querySelectorAll('.product-card').forEach(card=>card.classList.toggle('hidden',filter!=='all'&&card.dataset.category!==filter))}));

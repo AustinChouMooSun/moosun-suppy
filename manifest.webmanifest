@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "MooSun Supp:y 文具盛典",
+  "short_name": "MooSun Supp:y",
+  "description": "探索 MooSun Supp:y 的書寫工具、紙品手帳與桌上選物。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#657461",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
